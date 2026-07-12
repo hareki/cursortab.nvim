@@ -26,17 +26,17 @@ respond 6-6
 request-completion manual
 expect shown requests=1
   display:
-    | modification 2 replace_chars
+    | modification 2 inline_diff
 accept
 expect hidden target=6 state=HasCursorTarget requests=2
 accept
 expect shown cursor=6:2
   display:
-    | modification 6 replace_chars
+    | modification 6 inline_diff
 accept
 expect shown requests=2
   display:
-    | modification 6 replace_chars
+    | modification 6 inline_diff
   buffer:
     | "function a() {"
     | "  return 10;"

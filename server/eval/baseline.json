@@ -31,13 +31,13 @@
     "errors": 0
   },
   "sweep-next-edit-1.5B": {
-    "score": 0.3335769979509302,
-    "deltaChrF": 43.48095895750761,
-    "showRate": 0.68,
+    "score": 0.3350944723633921,
+    "deltaChrF": 44.17154408426532,
+    "showRate": 0.6666666666666666,
     "quietRate": 0.88,
-    "firstStage": 0.8168414085914086,
-    "scored": 50,
-    "stale": 0,
+    "firstStage": 0.8072014827277986,
+    "scored": 49,
+    "stale": 1,
     "missing": 0,
     "errors": 0
   },

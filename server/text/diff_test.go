@@ -43,22 +43,22 @@ func TestLineChangeClassification(t *testing.T) {
 		expected ChangeType
 	}{
 		{
-			name:     "Simple word replacement - should be replace_chars",
+			name:     "Simple word replacement - should be inline_diff",
 			oldLine:  "Hello world",
 			newLine:  "Hello there",
-			expected: ChangeReplaceChars,
+			expected: ChangeInlineDiff,
 		},
 		{
-			name:     "Multiple changes - should be modification",
+			name:     "Mostly rewritten line - should be modification",
 			oldLine:  "start middle end",
 			newLine:  "beginning middle finish extra",
 			expected: ChangeModification,
 		},
 		{
-			name:     "Single word change - should be replace_chars",
+			name:     "Single word change - should be inline_diff",
 			oldLine:  "let x = 1;",
 			newLine:  "let x = 10;",
-			expected: ChangeReplaceChars,
+			expected: ChangeInlineDiff,
 		},
 		{
 			name:     "Complex restructuring - should be modification",
@@ -73,16 +73,16 @@ func TestLineChangeClassification(t *testing.T) {
 			expected: ChangeAppendChars,
 		},
 		{
-			name:     "App to server replacement - should be replace_chars",
+			name:     "App to server replacement - should be inline_diff",
 			oldLine:  `app.route("/health", health);`,
 			newLine:  `server.route("/health", health);`,
-			expected: ChangeReplaceChars,
+			expected: ChangeInlineDiff,
 		},
 	}
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			diffType, _, _ := categorizeLineChangeWithColumns(test.oldLine, test.newLine)
+			diffType, _, _, _ := categorizeLineChange(test.oldLine, test.newLine)
 			assert.Equal(t, test.expected, diffType, "change classification")
 		})
 	}
@@ -108,11 +108,18 @@ func TestChangedByteSpanHandlesInvalidUTF8Bytes(t *testing.T) {
 }
 
 func TestCategorizeLineChangeUsesUTF8Boundaries(t *testing.T) {
-	changeType, colStart, colEnd := categorizeLineChangeWithColumns("Hello 🎉 world", "Hello 🚀 world")
+	changeType, colStart, colEnd, spans := categorizeLineChange("Hello 🎉 world", "Hello 🚀 world")
 
-	assert.Equal(t, ChangeReplaceChars, changeType, "change type")
+	assert.Equal(t, ChangeInlineDiff, changeType, "change type")
 	assert.Equal(t, len("Hello "), colStart, "start col")
 	assert.Equal(t, len("Hello 🚀"), colEnd, "end col")
+	assert.Equal(t, 1, len(spans), "span count")
+	assert.Equal(t, InlineSpan{
+		OldStart: len("Hello "),
+		OldEnd:   len("Hello 🎉"),
+		NewStart: len("Hello "),
+		NewEnd:   len("Hello 🚀"),
+	}, spans[0], "span")
 }
 
 func TestSingleLineFile(t *testing.T) {

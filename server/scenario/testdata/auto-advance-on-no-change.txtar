@@ -23,4 +23,4 @@ expect hidden target=7 state=HasCursorTarget requests=1
 accept
 expect shown requests=2 cursor=7:0
   display:
-    | modification 8 replace_chars
+    | modification 8
