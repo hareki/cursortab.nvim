@@ -75,6 +75,7 @@ an error. A list option replaces the default list. >lua
         symbol = "",
         text = " TAB ",
         show_distance = true,
+        shape = "default",
       },
     },
 
@@ -198,6 +199,10 @@ UI OPTIONS                                               *cursortab-config-ui*
 `ui.jump.show_distance`
     Show the line distance of a jump target outside the window.
     Default: true.
+
+`ui.jump.shape`
+    Shape of the jump indicator: "default" or "pill" (rounded caps).
+    Default: "default".
 
 ------------------------------------------------------------------------------
 BEHAVIOR OPTIONS                                   *cursortab-config-behavior*
